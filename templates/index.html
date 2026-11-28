@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Auto-Correction Tools · Spelling, Grammar & Context</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <header class="navbar">
+    <div class="nav-inner">
+      <div class="brand">
+        <span class="logo">AI</span>
+        <div class="brand-text">
+          <strong>AI Auto-Correction Tools</strong>
+          <span>Intelligent Spelling · Grammar · Context</span>
+        </div>
+      </div>
+      <div class="nav-right">
+        <span id="engine-badge" class="badge"><span class="dot"></span>engine: loading…</span>
+        <a class="nav-link" href="#how">How it works</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-inner">
+      <span class="pill">Powered by NLP + HuggingFace Transformer (T5)</span>
+      <h1>Fix spelling &amp; grammar <span class="grad">instantly</span> with AI</h1>
+      <p>Paste your text and get clean, corrected writing in seconds — spelling,
+         grammar, tense and context errors, all handled locally &amp; privately.</p>
+      <div class="feature-strip">
+        <div class="feat"><span>✔</span> Spelling &amp; typos</div>
+        <div class="feat"><span>✔</span> Grammar &amp; tense</div>
+        <div class="feat"><span>✔</span> Context / real-word errors</div>
+        <div class="feat"><span>✔</span> 100% private — runs locally</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- APP -->
+  <main class="workspace">
+    <!-- INPUT -->
+    <section class="card">
+      <div class="card-head">
+        <h2>Your Text</h2>
+        <span id="in-count" class="muted">0 words</span>
+      </div>
+      <textarea id="input" placeholder="Type or paste text with spelling and grammar mistakes…"></textarea>
+
+      <div class="examples">
+        <span class="ex-label">Try an example:</span>
+        <button class="chip" data-ex="he go to school evry day and dont like it">Tense</button>
+        <button class="chip" data-ex="the childrens is playing in the park and they was very happy">Plural</button>
+        <button class="chip" data-ex="their are many student in the class who dont no the answer">Context</button>
+        <button class="chip" data-ex="i has recieved you're letter and i will definately reply tommorow">Mixed</button>
+      </div>
+
+      <div class="actions">
+        <button id="correct-btn" class="btn primary">✦ Correct Text</button>
+        <button id="clear-btn" class="btn ghost">Clear</button>
+      </div>
+    </section>
+
+    <!-- OUTPUT -->
+    <section class="card">
+      <div class="card-head">
+        <h2>Corrected Text</h2>
+        <span id="status" class="muted"></span>
+      </div>
+
+      <div id="highlight" class="highlight-box"
+           aria-label="Corrected text with changes highlighted"></div>
+
+      <div class="output-wrap">
+        <textarea id="output" readonly placeholder="Corrected text will appear here…"></textarea>
+      </div>
+      <div class="output-tools">
+        <button id="copy-btn" class="btn small primary" disabled>⧉ Copy</button>
+        <button id="download-btn" class="btn small ghost" disabled>⭳ Download .txt</button>
+      </div>
+
+      <div id="stats" class="stats"></div>
+
+      <div id="changes-wrap" class="changes-wrap hidden">
+        <h3>Changes made</h3>
+        <div class="table-scroll">
+          <table id="changes">
+            <thead><tr><th>#</th><th>Type</th><th>Original</th><th>Correction</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- HOW IT WORKS -->
+  <section id="how" class="how">
+    <h2>How it works</h2>
+    <div class="steps">
+      <div class="step"><span class="num">1</span><h4>Preprocess</h4><p>Your text is tokenised &amp; normalised using NLP.</p></div>
+      <div class="step"><span class="num">2</span><h4>Spell Check</h4><p>Dictionary + edit-distance fixes misspellings &amp; typos.</p></div>
+      <div class="step"><span class="num">3</span><h4>AI Grammar</h4><p>A T5 Transformer model corrects grammar &amp; context.</p></div>
+      <div class="step"><span class="num">4</span><h4>Highlight</h4><p>Changes are shown and ready to copy or download.</p></div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="foot-inner">
+      <div>
+        <strong>AI Auto-Correction Tools</strong>
+        <p>MCA Project-1 · Department of Computer Applications · Medicaps University, Indore</p>
+      </div>
+      <div class="foot-team">
+        <p><b>Gitanjali Kumari Chourasiya</b> — Backend</p>
+        <p><b>Divyani Bhope</b> — Frontend</p>
+        <p class="muted">Guide: Himanshu Kaushal · Python · Flask · NLP · HuggingFace Transformers (T5)</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

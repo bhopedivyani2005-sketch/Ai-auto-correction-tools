@@ -1,0 +1,13 @@
+# Web framework
+Flask>=2.0
+
+# Spelling correction (dictionary + edit distance)
+pyspellchecker>=0.7
+
+# AI / ML — Transformer (T5) Grammatical Error Correction
+transformers>=4.30
+torch>=2.0
+sentencepiece>=0.1.99
+
+# Optional secondary grammar engine (needs Java). Comment out if not needed.
+language-tool-python>=2.7
